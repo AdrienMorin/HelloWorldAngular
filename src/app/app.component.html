@@ -1,0 +1,40 @@
+<div class="app-container">
+  <header class="app-header">
+    <nav class="navbar">
+      <a routerLink="/" class="navbar-brand">
+        <span class="logo">📚</span>
+        <span class="brand-text">Library Management</span>
+      </a>
+
+      <ul class="navbar-nav">
+        <li>
+          <a
+            routerLink="/books"
+            routerLinkActive="active"
+            class="nav-link"
+          >
+            📖 Books
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/books/new"
+            class="nav-link btn-add"
+          >
+            ➕ Add Book
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="app-footer">
+    <p>© 2024 Library Management System | Built with Angular 20</p>
+  </footer>
+
+  <app-loading-spinner></app-loading-spinner>
+</div>

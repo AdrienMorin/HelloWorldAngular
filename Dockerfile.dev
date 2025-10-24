@@ -1,0 +1,33 @@
+# Development Dockerfile with hot-reload
+FROM node:20-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Install Angular CLI globally (version 19)
+RUN npm install -g @angular/cli@19
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci
+
+# Copy configuration files
+COPY tsconfig*.json ./
+COPY angular.json ./
+COPY .browserslistrc ./
+
+# Copy source code
+COPY src ./src
+COPY public ./public
+
+# Expose development server port
+EXPOSE 4200
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:4200 || exit 1
+
+# Start development server
+CMD ["npm", "run", "start:docker"]

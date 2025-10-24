@@ -1,0 +1,126 @@
+<div class="book-list-container">
+    <!-- Header -->
+    <header class="page-header">
+        <h1>📚 Library Management</h1>
+        <a routerLink="/books/create" class="btn btn-primary">
+            <span class="icon">➕</span> Add New Book
+        </a>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-group">
+            <input
+                    type="text"
+                    class="search-input"
+                    placeholder="Search by title..."
+                    [value]="searchTitle()"
+                    (input)="searchTitle.set($any($event.target).value)"
+                    (keyup.enter)="onSearchByTitle()"
+            />
+            <button class="btn btn-secondary" (click)="onSearchByTitle()">
+                🔍 Search Title
+            </button>
+        </div>
+
+        <div class="search-group">
+            <input
+                    type="text"
+                    class="search-input"
+                    placeholder="Search by author..."
+                    [value]="searchAuthor()"
+                    (input)="searchAuthor.set($any($event.target).value)"
+                    (keyup.enter)="onSearchByAuthor()"
+            />
+            <button class="btn btn-secondary" (click)="onSearchByAuthor()">
+                🔍 Search Author
+            </button>
+        </div>
+
+        <button
+                class="btn btn-outline"
+                (click)="clearSearch()"
+                *ngIf="searchTitle() || searchAuthor()"
+        >
+            ✖ Clear
+        </button>
+    </section>
+
+    <!-- Error Message -->
+    @if (errorMessage()) {
+        <div class="alert alert-error">
+            <span class="alert-icon">⚠️</span>
+            <span>{{ errorMessage() }}</span>
+            <button class="alert-close" (click)="errorMessage.set(null)">✖</button>
+        </div>
+    }
+
+    <!-- Books Grid -->
+    @if (books().length > 0) {
+        <div class="books-grid">
+            @for (book of books(); track trackByBookId($index, book)) {
+                <article class="book-card">
+                    <div class="book-card-header">
+                        <h2 class="book-title">{{ book.title }}</h2>
+                        <span class="book-price">${{ book.price | number: '1.2-2' }}</span>
+                    </div>
+
+                    <div class="book-details">
+                        <p class="book-author">
+                            <span class="label">Author:</span> {{ book.author }}
+                        </p>
+                        <p class="book-isbn">
+                            <span class="label">ISBN:</span> {{ book.isbn }}
+                        </p>
+                        <p class="book-date">
+                            <span class="label">Published:</span> {{ book.publicationDate | date: 'mediumDate' }}
+                        </p>
+                        @if (book.publisher) {
+                            <p class="book-publisher">
+                                <span class="label">Publisher:</span> {{ book.publisher }}
+                            </p>
+                        }
+                        @if (book.pages) {
+                            <p class="book-pages">
+                                <span class="label">Pages:</span> {{ book.pages }}
+                            </p>
+                        }
+                        @if (book.description) {
+                            <p class="book-description">{{ book.description }}</p>
+                        }
+                    </div>
+
+                    <div class="book-actions">
+                        <a
+                                [routerLink]="['/books', book.id]"
+                                class="btn btn-small btn-info"
+                        >
+                            👁️ View
+                        </a>
+                        <a
+                                [routerLink]="['/books', book.id, 'edit']"
+                                class="btn btn-small btn-warning"
+                        >
+                            ✏️ Edit
+                        </a>
+                        <button
+                                class="btn btn-small btn-danger"
+                                (click)="onDelete(book)"
+                        >
+                            🗑️ Delete
+                        </button>
+                    </div>
+                </article>
+            }
+        </div>
+    } @else {
+        <div class="empty-state">
+            <div class="empty-icon">📖</div>
+            <h3>No books found</h3>
+            <p>Start by adding your first book to the library</p>
+            <a routerLink="/books/create" class="btn btn-primary">
+                Add Book
+            </a>
+        </div>
+    }
+</div>

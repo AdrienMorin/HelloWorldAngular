@@ -1,0 +1,92 @@
+<div class="book-detail-container">
+    <header class="page-header">
+        <h1>📖 Book Details</h1>
+        <a routerLink="/books" class="btn btn-outline">
+            ← Back to List
+        </a>
+    </header>
+
+    @if (errorMessage()) {
+        <div class="alert alert-error">
+            <span class="alert-icon">⚠️</span>
+            <span>{{ errorMessage() }}</span>
+            <button class="alert-close" (click)="errorMessage.set(null)">✖</button>
+        </div>
+    }
+
+    @if (book(); as currentBook) {
+        <article class="book-detail-card">
+            <div class="book-header">
+                <div>
+                    <h2 class="book-title">{{ currentBook.title }}</h2>
+                    <p class="book-author">by {{ currentBook.author }}</p>
+                </div>
+                <div class="book-price-badge">${{ currentBook.price | number: '1.2-2' }}</div>
+            </div>
+
+            <div class="book-info-grid">
+                <div class="info-item">
+                    <span class="info-label">ISBN</span>
+                    <span class="info-value">{{ currentBook.isbn }}</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Publication Date</span>
+                    <span class="info-value">{{ currentBook.publicationDate | date: 'longDate' }}</span>
+                </div>
+
+                @if (currentBook.publisher) {
+                    <div class="info-item">
+                        <span class="info-label">Publisher</span>
+                        <span class="info-value">{{ currentBook.publisher }}</span>
+                    </div>
+                }
+
+                @if (currentBook.pages) {
+                    <div class="info-item">
+                        <span class="info-label">Pages</span>
+                        <span class="info-value">{{ currentBook.pages }} pages</span>
+                    </div>
+                }
+
+                <div class="info-item">
+                    <span class="info-label">Created At</span>
+                    <span class="info-value">{{ currentBook.createdAt | date: 'medium' }}</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Last Updated</span>
+                    <span class="info-value">{{ currentBook.updatedAt | date: 'medium' }}</span>
+                </div>
+            </div>
+
+            @if (currentBook.description) {
+                <div class="book-description">
+                    <h3>Description</h3>
+                    <p>{{ currentBook.description }}</p>
+                </div>
+            }
+
+            <div class="book-actions">
+                <a
+                        [routerLink]="['/books', 'edit', currentBook.id]"
+                        class="btn btn-primary"
+                >
+                    ✏️ Edit Book
+                </a>
+                <button
+                        type="button"
+                        class="btn btn-danger"
+                        (click)="onDelete()"
+                >
+                    🗑️ Delete Book
+                </button>
+            </div>
+        </article>
+    } @else {
+        <div class="loading-state">
+            <div class="spinner-large"></div>
+            <p>Loading book details...</p>
+        </div>
+    }
+</div>
